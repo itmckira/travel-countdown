@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行倒數計時</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background: linear-gradient(135deg, 
+                #B8E6F0 0%, 
+                #C7F0E0 20%, 
+                #D4F1F4 40%, 
+                #E0D4F7 60%, 
+                #C5CAE9 80%, 
+                #B2DFDB 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .countdown-wrapper {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .countdown-text {
+            font-size: 1.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 5rem;
+            color: #FF1493;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .itinerary-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .day-card {
+            background: rgba(255, 255, 255, 0.3);
+            border-left: 6px solid #7FDBCA;
+            border-radius: 12px;
+            padding: 25px 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .day-card:nth-child(1) {
+            border-left-color: #FF6B9D;
+        }
+
+        .day-card:nth-child(2) {
+            border-left-color: #FFB347;
+        }
+
+        .day-card:nth-child(3) {
+            border-left-color: #FFD700;
+        }
+
+        .day-card:nth-child(4) {
+            border-left-color: #7FDBCA;
+        }
+
+        .day-card:nth-child(5) {
+            border-left-color: #A78BFA;
+        }
+
+        .day-card:nth-child(6) {
+            border-left-color: #FF69B4;
+        }
+
+        .day-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(127, 219, 202, 0.4);
+        }
+
+        .day-date {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #FF1493;
+            margin-right: 15px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .day-label {
+            font-size: 1.3rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .day-content {
+            margin-left: 10px;
+        }
+
+        .activity {
+            font-size: 1.2rem;
+            color: #333;
+            line-height: 2;
+            padding: 8px 0;
+        }
+
+        .activity-icon {
+            margin-right: 8px;
+        }
+
+        .activity-time {
+            color: #666;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+
+            .countdown-text {
+                font-size: 1.2rem;
+            }
+
+            .day-card {
+                padding: 20px;
+            }
+
+            .day-date {
+                font-size: 1.5rem;
+            }
+
+            .day-label {
+                font-size: 1.1rem;
+            }
+
+            .activity {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-wrapper">
+        <div class="countdown-text">距離出發還有</div>
+        <h1 id="countdown"></h1>
+    </div>
+
+    <div class="itinerary-container">
+        <div class="day-cards-wrapper">
+        <!-- 11/03 -->
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-date">11/03</div>
+                <div class="day-label">Day 0</div>
+            </div>
+            <div class="day-content">
+                <div class="activity"><span class="activity-icon">🏨</span>晚上入住逢甲</div>
+            </div>
+        </div>
+
+        <!-- 11/04 -->
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-date">11/04</div>
+                <div class="day-label">Day 1 - 出發日</div>
+            </div>
+            <div class="day-content">
+                <div class="activity"><span class="activity-icon">✈️</span>去程航班 <span class="activity-time">08:00 ~ 09:05</span></div>
+                <div class="activity"><span class="activity-icon">🚢</span>去程船班 <span class="activity-time">10:30 ~ 11:00</span></div>
+                <div class="activity"><span class="activity-icon">🚄</span>廈門北 → 台州 <span class="activity-time">12:30 ~ 17:36</span></div>
+                <div class="activity"><span class="activity-icon">🏨</span>入住美住酒店</div>
+                <div class="activity"><span class="activity-icon">🍽️</span>晚餐：外婆家</div>
+            </div>
+        </div>
+
+        <!-- 11/05 -->
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-date">11/05</div>
+                <div class="day-label">Day 2</div>
+            </div>
+            <div class="day-content">
+                <div class="activity"><span class="activity-icon">🏯</span>臨州長城</div>
+                <div class="activity"><span class="activity-icon">🏨</span>續住美住酒店</div>
+                <div class="activity"><span class="activity-icon">🍽️</span>晚餐：覓道</div>
+            </div>
+        </div>
+
+        <!-- 11/06 -->
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-date">11/06</div>
+                <div class="day-label">Day 3</div>
+            </div>
+            <div class="day-content">
+                <div class="activity"><span class="activity-icon">🚄</span>台州西 → 廈門北 <span class="activity-time">09:45 ~ 14:17</span></div>
+                <div class="activity"><span class="activity-icon">🐕</span>回家接豆豆</div>
+            </div>
+        </div>
+
+        <!-- 11/07 -->
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-date">11/07</div>
+                <div class="day-label">Day 4</div>
+            </div>
+            <div class="day-content">
+                <div class="activity"><span class="activity-icon">🏝️</span>小破島</div>
+            </div>
+        </div>
+
+        <!-- 11/08 -->
+        <div class="day-card">
+            <div class="day-header">
+                <div class="day-date">11/08</div>
+                <div class="day-label">Day 5 - 返程日</div>
+            </div>
+            <div class="day-content">
+                <div class="activity"><span class="activity-icon">🚄</span>彌彌回家高鐵 <span class="activity-time">14:53 ~ 19:28</span></div>
+                <div class="activity"><span class="activity-icon">🚢</span>回程船班 <span class="activity-time">17:00 ~ 17:30</span></div>
+                <div class="activity"><span class="activity-icon">✈️</span>回程航班 <span class="activity-time">19:20 ~ 20:20</span></div>
+                <div class="activity"><span class="activity-icon">🍜</span>大吃一頓回家</div>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        function updateCountdown() {
+            const targetDate = new Date('2025-11-04T00:00:00');
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('countdown').textContent = days + ' 天';
+            } else {
+                document.getElementById('countdown').textContent = '已出發！';
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 60000);
+    </script>
+</body>
+</html>
