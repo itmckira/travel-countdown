@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行倒數計時</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft JhengHei', Arial, sans-serif;
+            background: linear-gradient(135deg, 
+                #B8E6F0 0%, 
+                #C7F0E0 20%, 
+                #D4F1F4 40%, 
+                #E0D4F7 60%, 
+                #C5CAE9 80%, 
+                #B2DFDB 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .countdown-wrapper {
+            position: relative;
+            margin-bottom: 50px;
+        }
+
+        .countdown-text {
+            font-size: 1.2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 4rem;
+            color: #FF1493;
+            text-align: center;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .itinerary-container {
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #FF6B9D;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        li {
+            font-size: 1.3rem;
+            color: #333;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-left: 5px solid #7FDBCA;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            line-height: 1.8;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        li .dinner {
+            display: block;
+            margin-left: 20px;
+            margin-top: 5px;
+            font-size: 1.1rem;
+            color: #666;
+        }
+
+        li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .date {
+            font-weight: bold;
+            color: #FF6B9D;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .countdown-text {
+                font-size: 1.2rem;
+            }
+
+            .itinerary-container {
+                padding: 25px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            li {
+                font-size: 1.1rem;
+                padding: 12px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="countdown-wrapper">
+        <div class="countdown-text">距離出發還有</div>
+        <h1 id="countdown"></h1>
+    </div>
+
+    <div class="itinerary-container">
+        <div class="section">
+            <h2>✈️ 班機資訊</h2>
+            <ul>
+                <li><span class="date">11/04</span>去程航班 08:00 ~ 09:05</li>
+                <li><span class="date">11/08</span>回程航班 19:20 ~ 20:20</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🚢 船班資訊</h2>
+            <ul>
+                <li><span class="date">11/04</span>去程船班 10:30 ~ 11:00</li>
+                <li><span class="date">11/08</span>回程船班 17:00 ~ 17:30</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>🚄 高鐵資訊</h2>
+            <ul>
+                <li><span class="date">11/04</span>廈門北 → 台州 12:30 ~ 17:36</li>
+                <li><span class="date">11/06</span>台州西 → 廈門北 09:45 ~ 14:17</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>📅 行程安排</h2>
+            <ul>
+                <li><span class="date">11/03</span>Day 0 - 晚上入住逢甲</li>
+                <li><span class="date">11/04</span>Day 1 - 出發日，入住美住酒店<span class="dinner">🍽️ 晚餐：外婆家</span></li>
+                <li><span class="date">11/05</span>Day 2 - 臨州長城，續住美住酒店<span class="dinner">🍽️ 晚餐：覓道</span></li>
+                <li><span class="date">11/06</span>Day 3 - 回家接豆豆</li>
+                <li><span class="date">11/07</span>Day 4 - 小破島</li>
+                <li><span class="date">11/08</span>Day 5 - 大吃一頓回家</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        function updateCountdown() {
+            const targetDate = new Date('2025-11-04T00:00:00');
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById('countdown').textContent = days + ' 天';
+            } else {
+                document.getElementById('countdown').textContent = '已出發！';
+            }
+        }
+
+        updateCountdown();
+        setInterval(updateCountdown, 60000); // 每分鐘更新一次
+    </script>
+</body>
+</html>
